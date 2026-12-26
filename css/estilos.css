@@ -1,0 +1,280 @@
+/* Casa en Chada. Sistema visual adaptado de DESIGN.md (Cosmos). */
+
+/* 1. Variables */
+:root {
+  color-scheme: light;
+  --lino: #f7f5f3;
+  --tinta: #0d0d0d;
+  --papel: #ffffff;
+  --piedra: #6e6a69;
+  --guijarro: #9a9796;          /* solo trazos: como texto no alcanza contraste */
+  --linea: rgb(13 13 13 / .14);
+
+  --serif: 'cosmosOracle', 'Fraunces', 'GT Super', Georgia, serif;
+  --t-nota: 14px;
+  --t-etiqueta: 15px;
+  --t-texto: 16px;
+  --t-sub: 18px;
+  --t-h3: 24px;
+  --t-h2: 38px;
+  --t-h1: 74px;
+
+  --e4: 4px; --e8: 8px; --e16: 16px; --e20: 20px; --e24: 24px;
+  --e32: 32px; --e40: 40px; --e48: 48px; --e72: 72px;
+  --seccion: 40px;              /* arriba y abajo de cada sección: 80px entre ellas */
+  --margen: 24px;
+  --ancho: 1280px;
+
+  --radio: 16px;
+  --radio-mini: 12px;
+  --suave: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* 2. Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 104px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--lino); color: var(--tinta);
+  font: 400 var(--t-texto)/1.5 var(--serif); letter-spacing: -.011em;
+  font-optical-sizing: auto; -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
+}
+h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
+h1, h2 { font-weight: 350; text-wrap: balance; }
+h1 { font-size: var(--t-h1); line-height: 1; letter-spacing: -.05em; }
+h2 { font-size: var(--t-h2); line-height: 1.08; letter-spacing: -.04em; }
+h3 { font-size: var(--t-sub); font-weight: 400; line-height: 1.29; }
+p { color: var(--piedra); text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+
+.simbolos { position: absolute; }
+.icono { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.ancho { max-width: calc(var(--ancho) + var(--margen) * 2); margin-inline: auto; padding-inline: var(--margen); }
+section.ancho { padding-block: var(--seccion); }
+.saltar { position: fixed; left: 16px; top: -80px; z-index: 30; padding: 16px 24px; border-radius: var(--radio); background: var(--tinta); color: var(--papel); }
+.saltar:focus { top: 16px; }
+
+/* 3. Botones */
+.boton {
+  display: inline-block; padding: 15px 24px; border: 1px solid var(--tinta); border-radius: var(--radio);
+  background: var(--tinta); color: var(--papel); font-weight: 500; line-height: 1.5; text-align: center;
+  transition: background-color .25s, border-color .25s, transform .25s var(--suave);
+}
+.boton-claro { background: var(--papel); color: var(--tinta); border-color: rgb(13 13 13 / .15); }
+.boton-chico { padding: 7px 16px; }
+.boton:active { transform: scale(.98); }
+.botones { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e16); }
+
+/* 4. Navegación */
+.barra-zona { position: sticky; top: 16px; z-index: 10; padding-inline: var(--margen); pointer-events: none; }
+.barra {
+  pointer-events: auto; position: relative; display: flex; align-items: center; gap: var(--e24);
+  width: fit-content; max-width: 100%; margin-inline: auto; padding: 8px 8px 8px 24px;
+  background: var(--papel); border: 1px solid var(--linea); border-radius: 9999px;
+}
+.marca { display: flex; align-items: center; gap: 8px; font-weight: 500; white-space: nowrap; }
+.enlaces { display: flex; gap: var(--e4); }
+.enlaces a { padding: 8px 10px; color: var(--piedra); border-radius: var(--radio); transition: color .2s; white-space: nowrap; }
+.enlaces a[aria-current] { color: var(--tinta); }
+.menu-boton { display: none; }
+
+/* 5. Hero */
+.hero { position: relative; max-width: 1440px; margin-inline: auto; padding: 72px var(--margen) var(--seccion); overflow: hidden; }
+.hero-texto { position: relative; z-index: 1; max-width: 640px; margin-inline: auto; text-align: center; }
+.etiqueta { color: var(--tinta); font-size: var(--t-etiqueta); font-weight: 500; letter-spacing: 0; }
+.hero h1 { margin-top: var(--e16); }
+.bajada { max-width: 30em; margin: var(--e24) auto 0; font-size: var(--t-sub); }
+.hero-precio { margin-top: var(--e16); color: var(--tinta); font-size: var(--t-sub); }
+.hero-precio strong { font-size: 33px; font-weight: 350; letter-spacing: -.04em; }
+.hero .botones { margin-top: var(--e24); }
+.hero-foto { display: block; max-width: 760px; margin: var(--e48) auto 0; aspect-ratio: 4 / 3; border-radius: var(--radio); overflow: hidden; }
+.hero-foto img { height: 100%; object-fit: cover; object-position: 50% 30%; }
+.polaroids button { position: absolute; padding: 0; border: 0; background: none; border-radius: var(--radio-mini); rotate: var(--giro); overflow: hidden; }
+.polaroids img { height: 100%; object-fit: cover; }
+.p1 { --giro: -4deg; left: 6%;  top: 96px;  width: 140px; height: 186px; }
+.p2 { --giro: 3deg;  left: 14%; top: 372px; width: 124px; height: 116px; }
+.p3 { --giro: -2deg; left: 4%;  top: 620px; width: 140px; height: 186px; }
+.p4 { --giro: 3deg;  right: 7%; top: 132px; width: 140px; height: 186px; }
+.p5 { --giro: -3deg; right: 14%; top: 404px; width: 128px; height: 136px; }
+.p6 { --giro: 2deg;  right: 4%; top: 668px; width: 140px; height: 186px; }
+
+/* 6. Presentación */
+.propiedad { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--e24) var(--e72); align-items: start; }
+.propiedad h2 { max-width: 13em; }
+.propiedad p { max-width: 34em; font-size: var(--t-sub); }
+.propiedad p + p { margin-top: var(--e16); }
+
+/* 7. Galería: filas de igual altura sin recortar las fotos */
+.cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--e8) var(--e24); margin-bottom: var(--e32); }
+.fila { display: flex; gap: var(--e24); }
+.fila + .fila { margin-top: var(--e32); }
+.fila figure { flex: var(--r) 1 0; min-width: 0; }
+.fila a, .car-foto, .contacto-foto { display: block; overflow: hidden; border-radius: var(--radio); }
+.fila img, .hero-foto img, .polaroids img, .car-foto img, .contacto-foto img { transition: transform .8s var(--suave); }
+figcaption { margin-top: var(--e16); font-size: var(--t-sub); line-height: 1.29; }
+
+/* 8. Características */
+.caracteristicas { display: grid; grid-template-columns: 5fr 7fr; gap: var(--e72); align-items: center; }
+.lista-car { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--e24); margin-top: var(--e40); }
+.lista-car li { padding: var(--e24) 0; border-top: 1px solid var(--linea); }
+.lista-car h3 { margin-top: var(--e16); }
+.lista-car p { margin-top: var(--e4); max-width: 26em; }
+
+/* 9. Ubicación */
+.panel { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e48) var(--e72); align-items: end; padding: var(--e48); background: var(--papel); border-radius: var(--radio); }
+.panel h2 { font-size: 58px; line-height: 1.06; }
+.panel p { margin-top: var(--e16); max-width: 28em; font-size: var(--t-sub); }
+.panel dl div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e16); padding: var(--e16) 0; border-top: 1px solid var(--linea); }
+.panel dl div:last-child { padding-bottom: 0; }
+.panel dt { color: var(--piedra); }
+.panel dd { font-size: var(--t-h3); line-height: 1.2; letter-spacing: -.02em; text-align: right; }
+
+/* 10. Precio */
+.precio { text-align: center; }
+.precio h2 { font-size: var(--t-h3); line-height: 1.2; letter-spacing: -.02em; }
+.cifra { margin-block: var(--e16); color: var(--tinta); font-size: 74px; font-weight: 350; line-height: 1; letter-spacing: -.05em; font-variant-numeric: lining-nums; }
+.precio p:last-child { font-size: var(--t-sub); }
+
+/* 11. Requisitos */
+.requisitos ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e24); }
+.requisitos li { display: flex; flex-direction: column; justify-content: space-between; gap: var(--e48); padding: var(--e24); background: var(--papel); border-radius: var(--radio); }
+.requisitos span { color: var(--piedra); font-variant-numeric: lining-nums; }
+.requisitos h3 { font-size: var(--t-h3); line-height: 1.2; letter-spacing: -.02em; font-weight: 350; }
+
+/* 12. Contacto */
+.contacto { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e72); align-items: center; }
+.contacto-foto { aspect-ratio: 1; }
+.contacto-foto img { height: 100%; object-fit: cover; object-position: 50% 45%; }
+.contacto h2 { font-size: 58px; line-height: 1.06; }
+.contacto h2 + p { margin: var(--e16) 0 var(--e32); max-width: 28em; font-size: var(--t-sub); }
+#contacto-opciones { display: flex; flex-wrap: wrap; gap: var(--e16); }
+.pendiente { max-width: 30em; padding: var(--e24); background: var(--papel); border: 1px dashed var(--guijarro); border-radius: var(--radio); }
+.pendiente strong { display: block; margin-bottom: var(--e4); color: var(--tinta); font-weight: 500; }
+
+.pie { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: var(--e8) var(--e24); padding-block: var(--e24) var(--e40); font-size: var(--t-nota); }
+.pie a { padding-block: 4px; }
+
+/* 13. Visor */
+html.visor-abierto { overflow: hidden; scrollbar-gutter: stable; background: var(--tinta); }
+.visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: var(--e16) var(--e24); border: 0; background: rgb(13 13 13 / .985); color: var(--papel); opacity: 0; transition: opacity .25s; }
+.visor[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--e16); }
+.visor.visible { opacity: 1; }
+.visor::backdrop { background: none; }
+.visor p { color: var(--papel); }
+.visor-arriba, .visor-abajo { display: flex; justify-content: space-between; align-items: center; gap: var(--e16); }
+.visor-pie { text-align: center; }
+.visor button { min-height: 44px; padding: 8px 16px; background: none; border: 1px solid rgb(255 255 255 / .3); border-radius: var(--radio); color: var(--papel); font-weight: 500; transition: background-color .2s; }
+.visor :focus-visible { outline-color: var(--papel); }
+.visor-escena { display: grid; place-items: center; min-height: 0; touch-action: pan-y pinch-zoom; }
+.visor-escena img { width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: var(--radio); opacity: 0; transform: scale(.985); transition: opacity .25s, transform .4s var(--suave); }
+.visor-escena img.lista { opacity: 1; transform: none; }
+
+/* 14. Movimiento: solo si hay JavaScript y no se pidió reducirlo */
+@media (hover: hover) {
+  .boton:hover { background: #2b2928; }
+  .boton-claro:hover { background: var(--papel); border-color: var(--tinta); }
+  .enlaces a:hover, .pie a:hover { color: var(--tinta); }
+  .pie a:hover { text-decoration: underline; }
+  .visor button:hover { background: rgb(255 255 255 / .14); }
+  .fila a:hover img, .hero-foto:hover img, .polaroids button:hover img, .car-foto:hover img, .contacto-foto:hover img { transform: scale(1.025); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes subir { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes posar { from { opacity: 0; transform: translateY(20px) scale(.96); } }
+  .js .barra { animation: subir .6s var(--suave) backwards; }
+  .js .entra { animation: subir .8s var(--suave) backwards; }
+  .js .hero-texto .entra:nth-child(2) { animation-delay: .08s; }
+  .js .hero-texto .entra:nth-child(3) { animation-delay: .16s; }
+  .js .hero-texto .entra:nth-child(4) { animation-delay: .22s; }
+  .js .hero-texto .entra:nth-child(5) { animation-delay: .28s; }
+  .js .hero-foto { animation-delay: .2s; }
+  .js .polaroids button { animation: posar .9s var(--suave) backwards; }
+  .js .p1 { animation-delay: .3s; } .js .p4 { animation-delay: .38s; } .js .p2 { animation-delay: .46s; }
+  .js .p5 { animation-delay: .54s; } .js .p3 { animation-delay: .62s; } .js .p6 { animation-delay: .7s; }
+  .js .aparece.espera { opacity: 0; transform: translateY(20px); }
+  .js .aparece { transition: opacity .7s var(--suave), transform .7s var(--suave); }
+  .js .fila figure:nth-child(2), .js .requisitos li:nth-child(2) { transition-delay: .08s; }
+  .js .fila figure:nth-child(3), .js .requisitos li:nth-child(3) { transition-delay: .16s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* 15. Tablet */
+@media (max-width: 1100px) {
+  .p1, .p3 { left: 2%; } .p4, .p6 { right: 2%; }
+  .p2 { left: 5%; } .p5 { right: 5%; }
+  .hero-foto { max-width: 620px; }
+  .caracteristicas, .contacto, .propiedad { gap: var(--e40); }
+}
+@media (max-width: 960px) {
+  :root { --t-h1: 58px; --t-h2: 33px; --seccion: 32px; }
+  .barra { width: 100%; justify-content: flex-end; gap: var(--e8); }
+  .marca { margin-right: auto; }
+  .menu-boton { display: block; min-height: 40px; padding: 7px 16px; background: none; border: 0; border-radius: 9999px; font-weight: 500; }
+  .enlaces { display: grid; position: absolute; top: calc(100% + 8px); left: 0; right: 0; gap: 0; padding: var(--e8) var(--e24); background: var(--papel); border: 1px solid var(--linea); border-radius: var(--radio); }
+  .enlaces a { padding: 12px 0; color: var(--tinta); font-size: var(--t-sub); border-radius: 0; }
+  .enlaces a + a { border-top: 1px solid var(--linea); }
+  .js .enlaces { visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .2s, transform .25s var(--suave), visibility .25s; }
+  .js .enlaces.abierto { visibility: visible; opacity: 1; transform: none; }
+  html:not(.js) .barra { flex-wrap: wrap; border-radius: var(--radio); }
+  html:not(.js) .enlaces { position: static; width: 100%; }
+  html:not(.js) .menu-boton { display: none; }
+  .hero-texto { max-width: 460px; }
+  .hero-foto { max-width: none; }
+  .p1, .p3, .p4, .p6 { width: 108px; height: 144px; }
+  .p2, .p5 { width: 96px; height: 96px; top: 300px; }
+  .p3, .p6 { display: none; }
+  .panel h2, .contacto h2 { font-size: 38px; line-height: 1.08; }
+  .lista-car { grid-template-columns: 1fr; }
+  .lista-car li { display: grid; grid-template-columns: 24px 1fr; column-gap: var(--e16); padding: var(--e16) 0; }
+  .lista-car h3 { margin: 0; }
+  .lista-car p { grid-column: 2; }
+}
+
+/* 16. Móvil: la foto de la casa pasa a ser el centro del hero */
+@media (max-width: 700px) {
+  :root { --t-h1: 46px; --margen: 16px; }
+  html { scroll-padding-top: 88px; }
+  .barra-zona { top: 8px; }
+  .barra { padding-left: 16px; }
+  .hero { display: flex; flex-direction: column; padding-top: var(--e32); }
+  .hero-texto { display: contents; text-align: center; }
+  .hero-texto > * { text-align: center; }
+  .etiqueta { font-size: var(--t-nota); }
+  .hero h1 { margin-top: var(--e8); }
+  .hero-foto { order: 1; width: 100%; margin-top: var(--e24); aspect-ratio: 1 / .86; }
+  .polaroids { order: 2; display: flex; justify-content: center; gap: var(--e8); margin-top: -40px; position: relative; }
+  .polaroids button { position: static; flex: 0 1 96px; width: auto; height: 96px; }
+  .hero-precio { order: 3; margin-top: var(--e24); }
+  .bajada { order: 4; margin-top: var(--e8); }
+  .hero .botones { order: 5; }
+  .botones .boton { flex: 1 1 100%; }
+
+  .propiedad, .caracteristicas, .contacto, .panel, .requisitos ol { grid-template-columns: minmax(0, 1fr); }
+  .propiedad { gap: var(--e16); }
+  .cabecera { margin-bottom: var(--e24); }
+  .fila { flex-wrap: wrap; gap: var(--e24) var(--e16); }
+  .fila + .fila { margin-top: var(--e24); }
+  .fila figure:first-child, .fila-dos figure { flex: 1 1 100%; }
+  figcaption { margin-top: var(--e8); font-size: var(--t-texto); }
+  .car-foto { aspect-ratio: 1; }
+  .car-foto img { height: 100%; object-fit: cover; }
+  .caracteristicas { gap: var(--e32); }
+  .lista-car { margin-top: var(--e24); }
+  .panel { padding: var(--e24); gap: var(--e24); }
+  .cifra { font-size: 66px; }
+  .requisitos ol { gap: var(--e8); }
+  .requisitos li { flex-direction: row; justify-content: flex-start; align-items: baseline; gap: var(--e16); }
+  .requisitos h3 { font-size: var(--t-sub); font-weight: 400; }
+  .contacto { gap: var(--e32); }
+  #contacto-opciones .boton { flex: 1 1 100%; }
+  .visor { padding: var(--e8) var(--e16) var(--e16); }
+  .visor-abajo { flex-wrap: wrap; gap: var(--e8); }
+  .visor-pie { order: -1; flex: 1 1 100%; }
+}
+@media (max-width: 380px) { :root { --t-h1: 40px; } .marca span { display: none; } }

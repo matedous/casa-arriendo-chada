@@ -14,14 +14,12 @@ Página estática en HTML, CSS y JavaScript, sin instalación ni dependencias.
 
 Abre `index.html` con doble clic. La tipografía Fraunces se carga desde Google Fonts, así que necesita Internet; sin conexión se usa Georgia.
 
-## Publicarla
+## Publicación
 
-1. Entra a un hosting estático, como Netlify Drop, Cloudflare Pages o GitHub Pages.
-2. Sube **el contenido de esta carpeta**, con `index.html` en la raíz.
-3. Con la dirección ya asignada, cambia en `index.html` la línea `og:image` por la dirección completa,
-   por ejemplo `https://tu-dominio/img/compartir.jpg`, y vuelve a subirla.
-   Sin ese cambio, Facebook puede no mostrar la foto al compartir.
-4. Revisa la vista previa en https://developers.facebook.com/tools/debug/
+Está en https://matedous.github.io/casa-arriendo-chada/ con GitHub Pages. Cada cambio que subas a la rama `main` se publica solo en unos minutos.
+
+Si la mueves a otro dominio, cambia esa dirección en `index.html` (`canonical`, `og:url` y `og:image`).
+Para revisar o refrescar la vista previa de Facebook: https://developers.facebook.com/tools/debug/
 
 ## Cambiar el contacto
 

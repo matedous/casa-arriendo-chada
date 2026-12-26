@@ -5,7 +5,7 @@ window.CONTACTO = {
   whatsapp: '56992275778',
 
   // Tal como quieres que se lea. Formato para Chile: +56 9 seguido de 8 dígitos.
-  telefono: '+56 9 9227 5778',
+  telefono: '',
 
   correo: '',
 
